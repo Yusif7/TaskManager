@@ -1,0 +1,49 @@
+from abc import ABC, abstractmethod
+import uuid
+
+# User — абстрактный, нельзя создать напрямую
+# содержит методы без реализации, которые обязаны реализовать дочерние классы.
+class User(ABC):
+
+    def __init__(self, name):
+        self.id = str(uuid.uuid4()) # создаёт уникальный id для каждого пользователя
+        self.name = name
+        self.role = "user"  # базовая роль
+
+    # это декоратор, который обозначает, что метод должен быть реализован в дочернем классе
+    @abstractmethod
+    def get_permissions(self):
+        pass
+
+    #__str__() — для стандартного строкового представления объекта (используется print() или str()).
+    # display_info() — если нужно оформить вывод красиво, структурировано, с логикой.
+    def display_info(self):
+        print(f"[{self.role.upper()}] {self.name} (ID: {self.id})")
+
+
+class Admin(User):
+    def __init__(self, name):
+        super().__init__(name)
+        self.role = "admin"
+
+    def get_permissions(self):
+        return ["create_task", "delete_task", "assign_task", "view_all"]
+
+
+class Manager(User):
+    def __init__(self, name):
+        super().__init__(name)
+        self.role = "manager"
+
+    def get_permissions(self):
+        return ["create_task", "assign_task", "view_all"]
+
+
+class Worker(User):
+    def __init__(self, name):
+        super().__init__(name)
+        self.role = "worker"
+
+    def get_permissions(self):
+        return ["view_assigned", "update_status"]
+

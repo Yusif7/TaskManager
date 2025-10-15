@@ -1,0 +1,15 @@
+{
+    "tasks": [
+        {
+            "id": "91302ef4-615b-45f0-900d-6b17c6dea809",
+            "type": "urgent",
+            "title": "Задача",
+            "description": "Важная задача",
+            "priority": "medium",
+            "status": "new",
+            "created_by": "Yusif",
+            "assigned_to": "Murad",
+            "deadline": null
+        }
+    ]
+}
