@@ -9,7 +9,7 @@ class Task(ABC):
         self.title = title
         self.description = description
         self.priority = priority
-        self.status = "new"
+        self.status = "Новый"
         self.created_by = created_by
         self.assigned_to = assigned_to
         self.deadline = deadline
@@ -23,25 +23,17 @@ class Task(ABC):
     def mark_completed(self):
         self.completed = True
 
-    def update_status(self, new_status):
-        valid_statuses = ["new", "in_progress", "done"]
-        if new_status in valid_statuses:
-            self.status = new_status
-        else:
-            print(f"❌ Недопустимый статус: {new_status}")
 
     def display_info(self):
         print(f"[{self.get_task_type().upper()}] {self.title}")
+        print(f"Идентификатор : {self.id}")
         print(f"Описание: {self.description}")
         print(f"Приоритет: {self.priority}")
         print(f"Статус: {self.status}")
         print(f"Автор: {self.created_by.name}") # Ссылка на объект, у которого есть атрибут name, то есть на класс User
         if self.assigned_to:
             print(f"Назначено: {self.assigned_to.name}") # Ссылка на объект, у которого есть атрибут name, то есть на класс User
-
-        status = "✅ Завершено" if self.completed else "🕒 В процессе"
-
-        print(f"{self.title} | {status} | Дедлайн: {self.deadline}")
+        print(f"{self.title} | Дедлайн: {self.deadline}")
         print(f"Создано: {self.created_at}")
         print("-" * 50)
 
@@ -71,9 +63,6 @@ class ProjectTask(Task):
 
     def get_task_type(self):
         return "project"
-
-    def add_subtask(self, subtask_title):
-        self.subtasks.append(subtask_title)
 
     def display_info(self):
         super().display_info()

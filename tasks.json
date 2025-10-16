@@ -1,15 +1,15 @@
 {
     "tasks": [
         {
-            "id": "91302ef4-615b-45f0-900d-6b17c6dea809",
-            "type": "urgent",
-            "title": "Задача",
-            "description": "Важная задача",
+            "id": "77e5539d-59cc-47ae-8f40-246ac40c5e30",
+            "type": "project",
+            "title": "Project task",
+            "description": "Project ",
             "priority": "medium",
             "status": "new",
             "created_by": "Yusif",
             "assigned_to": "Murad",
-            "deadline": null
+            "deadline": "30.12.2025"
         }
     ]
 }

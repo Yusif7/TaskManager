@@ -52,6 +52,7 @@ class TaskApp:
             print("2. Показать все задачи")
             print("3. Фильтр задач")
             print("4. Сохранить задачи")
+            print("5. Обновить задачу")
             print("0. Выйти")
 
             choice = input("Ваш выбор: ")
@@ -118,6 +119,8 @@ class TaskApp:
                 self.task_manager.filter_tasks()
             elif choice == "4":
                 self.task_manager.save_to_file()
+            elif choice == "5":
+                self.task_manager.update_task_interactive()
             elif choice == "0":
                 print("👋 Выход из системы...")
                 break
