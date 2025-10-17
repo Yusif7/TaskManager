@@ -15,6 +15,10 @@ class User(ABC):
     def get_permissions(self):
         pass
 
+    def can(self, permission):
+        return permission in self.get_permissions()
+
+
     #__str__() — для стандартного строкового представления объекта (используется print() или str()).
     # display_info() — если нужно оформить вывод красиво, структурировано, с логикой.
     def display_info(self):
@@ -27,7 +31,13 @@ class Admin(User):
         self.role = "admin"
 
     def get_permissions(self):
-        return ["create_task", "delete_task", "assign_task", "view_all"]
+        return ["1. Создать задачу",
+                "2. Показать все задачи",
+                "3. Фильтр задач",
+                "4. Сохранить задачи",
+                "5. Обновить задачу",
+                "6. Удалить задачу",
+                "0. Выйти"]
 
 
 class Manager(User):
@@ -36,7 +46,12 @@ class Manager(User):
         self.role = "manager"
 
     def get_permissions(self):
-        return ["create_task", "assign_task", "view_all"]
+        return ["1. Создать задачу",
+                "2. Показать все задачи",
+                "3. Фильтр задач",
+                "4. Сохранить задачи",
+                "5. Обновить задачу",
+                "0. Выйти"]
 
 
 class Worker(User):
@@ -45,5 +60,9 @@ class Worker(User):
         self.role = "worker"
 
     def get_permissions(self):
-        return ["view_assigned", "update_status"]
+        return ["2. Показать все задачи",
+                "3. Фильтр задач",
+                "4. Сохранить задачи",
+                "5. Обновить задачу",
+                "0. Выйти"]
 

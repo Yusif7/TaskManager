@@ -1,15 +1,12 @@
 import json
 import tasks
 
-
-
 class TaskManager:
       # <- прямо под class TaskManager
     def __init__(self):
         self.tasks = []
 
     def create_task(self, task_type, title, description, priority, created_by, assigned_to, deadline=None, subtask = None):
-        # ВАЖНО: created_by и assigned_to – это объекты, а не строки!
 
         if task_type == "simple":
             task = tasks.SimpleTask(title, description, priority, created_by, assigned_to, deadline)
@@ -78,8 +75,6 @@ class TaskManager:
                 print(f"🗑 Задача '{task.title}' удалена!")
                 return
         print("❌ Задача не найдена.")"""
-
-
 
     @property
     def list_tasks(self):
@@ -169,10 +164,6 @@ class TaskManager:
             return "Ошибка: неверный выбор поля для изменения."
 
     def delete_task_interactive(self):
-        """
-        Интерактивное удаление задачи по номеру в списке.
-        Возвращает строку результата.
-        """
         id_list = self.list_tasks
         if not id_list:
             return "Нет задач для удаления."

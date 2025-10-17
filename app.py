@@ -1,4 +1,3 @@
-
 from user import *
 from task_manager import *
 
@@ -13,9 +12,11 @@ class TaskApp:
         # Предустановленные пользователи
         self.users = [
             Admin("Yusif"),
-            Manager("Aza"),
+            Manager("Sevil"),
+            Manager("Fidan"),
             Worker("Mika"),
-            Worker("Murad")
+            Worker("Murad"),
+            Worker("Leyla")
         ]
 
     def run(self):
@@ -45,16 +46,17 @@ class TaskApp:
         return choice
 
     def main_menu(self):
-
+        VALID_OPERATIONS = ("1. Создать задачу",
+                            "2. Показать все задачи",
+                            "3. Фильтр задач",
+                            "4. Сохранить задачи",
+                            "5. Обновить задачу",
+                            "6. Удалить задачу","0. Выйти")
         while True:
-            print("\n=== ГЛАВНОЕ МЕНЮ ===")
-            print("1. Создать задачу")
-            print("2. Показать все задачи")
-            print("3. Фильтр задач")
-            print("4. Сохранить задачи")
-            print("5. Обновить задачу")
-            print("0. Выйти")
-
+            for operation in VALID_OPERATIONS:
+                for permission in self.current_user.get_permissions():
+                    if operation == permission:
+                        print(operation)
             choice = input("Ваш выбор: ")
 
             if choice == "1":
@@ -121,6 +123,8 @@ class TaskApp:
                 self.task_manager.save_to_file()
             elif choice == "5":
                 self.task_manager.update_task_interactive()
+            elif choice == "6":
+                self.task_manager.delete_task_interactive()
             elif choice == "0":
                 print("👋 Выход из системы...")
                 break
