@@ -2,7 +2,6 @@ import json
 import tasks
 
 class TaskManager:
-      # <- прямо под class TaskManager
     def __init__(self):
         self.tasks = []
 
@@ -25,57 +24,6 @@ class TaskManager:
         print(f"✅ Задача '{task.title}' успешно создана!")
         return task
 
-    """
-    Funktional way
-    def update_task(self):
-        id_list = []
-        for i in range(len(self.tasks)):
-            print(i+1, "-", self.tasks[i].title)
-            id_str = i+1, "-", self.tasks[i].id
-            id_list.append(id_str)
-            id_str = ""
-        choice = input("Выбери номер задачи, которую нужно изменить : ")
-        choice = choice.split('-')
-        for id in id_list:
-            if str(choice[0]) == str(id[0]):
-                self.get_task_by_id(id[2])
-                update_item = input("Выберите номер пункта, который хотите изменить: 1 - Статус, 2 - Описание, 3 - Дедлайн : ")
-                for task in self.tasks:
-                    if str(task.id) == str(id[2]):
-                        if update_item == "1":
-                            new_status = input("Введите новый статус: ")
-                            task.status = new_status
-                            print(f"Статус изменен на {task.status}")
-                            self.get_task_by_id(id[2])
-                        elif update_item == "2":
-                            new_description = input("Введите новый статус: ")
-                            task.description = new_description
-                            print(f"Описание изменено на {task.description}")
-                            self.get_task_by_id(id[2])
-                        elif update_item == "3":
-                            new_deadline = input("Введите новый статус: ")
-                            task.deadline = new_deadline
-                            print(f"Дедлайн изменен на {task.deadline}")
-                            self.get_task_by_id(id[2])
-                        else:
-                            print("❌ Неизвестный тип задачи!")
-                            return None
-
-    def get_task_by_id(self, id):
-        for task in self.tasks:
-            if id == task.id:
-                task.display_info()
-        
-
-    def remove_task(self, task_id):
-        # Удалить задачу по ID
-        for task in self.tasks:
-            if task.id == task_id:
-                self.tasks.remove(task)
-                print(f"🗑 Задача '{task.title}' удалена!")
-                return
-        print("❌ Задача не найдена.")"""
-
     @property
     def list_tasks(self):
         # Показать список задач с индексами.
@@ -86,13 +34,11 @@ class TaskManager:
 
         id_list = []
         for i, task in enumerate(self.tasks, start=1):
-            # hasattr(object, name) => object - объект, в котором нужно проверить существование атрибута name, name - имя проверяемого атрибута.
-            dl = task.deadline if hasattr(task, "deadline") else "—"
             # getattr(object, name, default) => object - объект, значение атрибута которого требуется получить, name - имя атрибута объект, должно быть строкой
             # default - значение по умолчанию, которое будет возвращено, если имя атрибута name отсутствует.
             assigned = task.assigned_to.name if getattr(task, "assigned_to", None) else "Unassigned"
             print(
-                f"{i}. {task.title} | {task.get_task_type()} | {task.priority} | {task.status} | {assigned} | Дедлайн: {dl}")
+                f"{i}. {task.title} | {task.get_task_type()} | {task.priority} | {task.status} | {assigned} | Дедлайн: {task.deadline}")
             id_list.append(task.id)
         return id_list
 
@@ -105,14 +51,12 @@ class TaskManager:
                 return task
         return None
 
-
     def update_task_interactive(self):
         """
         Интерактивное обновление задачи:
         1) Показываем список задач с номерами
         2) Пользователь вводит номер (1..n)
-        3) Выбирает, что менять: статус/описание/дедлайн
-        4) Выполняем обновление с валидацией
+        3) Выбирает, что менять
         """
         id_list = self.list_tasks
         if not id_list:
@@ -156,10 +100,8 @@ class TaskManager:
             new_deadline = input("Введите новый дедлайн (любой текст): ").strip()
             if not new_deadline:
                 return "Дедлайн не изменён: введена пустая строка."
-            # Мы храним дедлайн как текст (по договорённости)
             task.deadline = new_deadline
             return f"Дедлайн задачи '{task.title}' изменён на '{task.deadline}'."
-
         else:
             return "Ошибка: неверный выбор поля для изменения."
 

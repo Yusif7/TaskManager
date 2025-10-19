@@ -13,14 +13,10 @@ class Task(ABC):
         self.assigned_to = assigned_to
         self.deadline = deadline
         self.created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        self.completed = False
 
     @abstractmethod
     def get_task_type(self): # Тип задачи
         pass
-
-    def mark_completed(self):
-        self.completed = True
 
 
     def display_info(self):

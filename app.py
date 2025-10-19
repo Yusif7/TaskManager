@@ -51,7 +51,8 @@ class TaskApp:
                             "3. Фильтр задач",
                             "4. Сохранить задачи",
                             "5. Обновить задачу",
-                            "6. Удалить задачу","0. Выйти")
+                            "6. Удалить задачу",
+                            "0. Выйти")
         while True:
             for operation in VALID_OPERATIONS:
                 for permission in self.current_user.get_permissions():
@@ -124,7 +125,7 @@ class TaskApp:
             elif choice == "5":
                 self.task_manager.update_task_interactive()
             elif choice == "6":
-                self.task_manager.delete_task_interactive()
+                print(self.task_manager.delete_task_interactive())
             elif choice == "0":
                 print("👋 Выход из системы...")
                 break

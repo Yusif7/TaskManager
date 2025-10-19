@@ -15,9 +15,6 @@ class User(ABC):
     def get_permissions(self):
         pass
 
-    def can(self, permission):
-        return permission in self.get_permissions()
-
 
     #__str__() — для стандартного строкового представления объекта (используется print() или str()).
     # display_info() — если нужно оформить вывод красиво, структурировано, с логикой.
